@@ -85,7 +85,23 @@ def verify_one(path: Path, known: dict[str, dict]) -> tuple[bool, str]:
     return True, f"OK  v{entry.get('version', '?')}  {format_size(size)}"
 
 
+def force_utf8_stdout() -> None:
+    """把 stdout/stderr 切到 UTF-8。
+
+    Windows 控制台的默认编码是本地代码页（cp936 / cp1252），直接打印中文会抛
+    UnicodeEncodeError。GitHub Actions 的 Windows runner 正是这个情况：日志通道
+    收 UTF-8，但进程 stdout 仍是 cp1252，于是 `--list` 连表头都打不出来。
+    """
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except (OSError, ValueError):  # 被重定向到不支持 reconfigure 的流
+                pass
+
+
 def main(argv: list[str] | None = None) -> int:
+    force_utf8_stdout()
     parser = argparse.ArgumentParser(description="校验 Word 文件查找器发行包")
     parser.add_argument("files", nargs="*", help="要校验的 exe 路径（可多个）")
     parser.add_argument("--manifest", default=str(DEFAULT_MANIFEST), help="清单路径，默认仓库根目录 manifest.json")

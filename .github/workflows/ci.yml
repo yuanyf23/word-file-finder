@@ -12,9 +12,17 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
+      # ubuntu-latest 起点较新，3.9 已不在其可用版本清单里，所以 3.9 单独跑 ubuntu-22.04。
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python: ["3.9", "3.12"]
+        python: ["3.12"]
+        include:
+          - os: ubuntu-22.04
+            python: "3.9"
+          - os: windows-latest
+            python: "3.9"
+    env:
+      PYTHONUTF8: "1"
 
     steps:
       - uses: actions/checkout@v4
