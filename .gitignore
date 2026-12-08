@@ -1,0 +1,17 @@
+# 发行包不入库，走 Releases 分发
+*.exe
+*.zip
+
+# 构建产物
+build/
+dist/
+*.spec
+__pycache__/
+*.pyc
+
+# 本地环境
+.venv/
+venv/
+.idea/
+.vscode/
+*.log
