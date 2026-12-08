@@ -1,0 +1,64 @@
+name: 缺陷报告
+description: 扫描、勾选、打印任一步骤出问题时用这个
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先确认：用的发行包来自 [Releases](../../releases)，并且核对过 SHA256（`python tools/verify_release.py <exe>`）。
+        被杀毒软件拦截、打印队列卡死这类问题，请写清楚打印机型号与驱动。
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 发行包文件名或 `--list` 里显示的版本号
+      placeholder: v1.1.0 / word-file-finder-v1.1.0.exe
+    validations:
+      required: true
+
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 出问题的环节
+      options:
+        - 启动 / 界面
+        - 扫描（找不到文件、卡住、报错）
+        - 勾选 / 全选 / 导出
+        - 打印机列表 / 份数
+        - 打印（中途失败、跳页、乱序）
+        - 其他
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      description: Windows 版本 + 是否装了 Office / WPS
+      placeholder: Windows 11 23H2；已装 Microsoft 365（无 WPS）
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 选择目录 D:\docs（约 300 个 docx）
+        2. 全选后点"开始打印"，份数 2
+        3. 打到第 7 份时弹窗报错
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果与实际结果
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息
+      description: 报错原文（界面右下角可复制）、失败清单、截图

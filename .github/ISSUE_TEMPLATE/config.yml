@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用问题 / 怎么用
+    url: https://github.com/yuanyf23/word-file-finder/blob/main/docs/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md
+    about: 先看使用说明与常见问题，多数「扫不到文件」「打印机为空」都能在这里找到原因
+  - name: 校验发行包
+    url: https://github.com/yuanyf23/word-file-finder#%E6%A0%A1%E9%AA%8C%E5%8F%91%E8%A1%8C%E5%8C%85
+    about: 怀疑下载不完整或被替换时，先用 verify_release.py 核对大小与 SHA256

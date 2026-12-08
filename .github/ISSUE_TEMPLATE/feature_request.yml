@@ -1,0 +1,37 @@
+name: 功能请求
+description: 希望支持的新能力（格式、排序、筛选、打印策略等）
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: need
+    attributes:
+      label: 想解决什么问题
+      description: 描述场景，不要只说"加个 XX 功能"
+      placeholder: 目录里混着 docm 和 rtf，现在扫不出来，得先手动另存
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你设想的做法
+      placeholder: 扫描时把 .docm / .rtf 一起收进来，打印仍走 Word COM
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 影响范围
+      options:
+        - 扫描 / 索引
+        - 列表与筛选
+        - 打印流程
+        - 界面交互
+        - 打包与发行
+        - 其他
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: 现在的替代做法
+      description: 有临时绕过办法的话写一下，便于判断优先级

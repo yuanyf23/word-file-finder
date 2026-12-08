@@ -6,6 +6,7 @@
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4)](#运行环境)
 [![Python](https://img.shields.io/badge/python-3.12-3776AB)](#技术栈)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![CI](https://github.com/yuanyf23/word-file-finder/actions/workflows/ci.yml/badge.svg)](https://github.com/yuanyf23/word-file-finder/actions/workflows/ci.yml)
 
 ---
 
