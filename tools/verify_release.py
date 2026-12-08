@@ -44,7 +44,18 @@ def load_manifest(path: Path) -> dict:
 
 
 def index_by_file(manifest: dict) -> dict[str, dict]:
-    return {entry["file"]: entry for entry in manifest["releases"]}
+    """按发行文件名建索引；同时登记构建时的原始文件名作为别名。
+
+    发行包统一改成 ASCII 文件名（word-file-finder-v1.1.0.exe），但构建产物
+    本身叫 Word文件查找器.exe。用户手里可能是任一个名字，两个都要能校验。
+    """
+    index: dict[str, dict] = {}
+    for entry in manifest["releases"]:
+        index[entry["file"]] = entry
+        alias = entry.get("source_name")
+        if alias:
+            index[alias] = entry
+    return index
 
 
 def format_size(num: int) -> str:

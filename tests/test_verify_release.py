@@ -72,6 +72,17 @@ class VerifyReleaseTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("清单里没有", out)
 
+    def test_source_name_alias_is_accepted(self):
+        """发行包改成 ASCII 名后，用构建时的原始文件名也要能校验通过。"""
+        data = json.loads(self.manifest.read_text(encoding="utf-8"))
+        data["releases"][0]["source_name"] = data["releases"][0]["file"]
+        data["releases"][0]["file"] = "word-file-finder-v1.1.0.exe"
+        self.manifest.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+        code, out = self.run_main(str(self.exe), "--manifest", str(self.manifest))
+        self.assertEqual(code, 0, out)
+        self.assertIn("全部通过", out)
+
     def test_missing_file_returns_one(self):
         code, out = self.run_main(str(self.root / "nope.exe"), "--manifest", str(self.manifest))
         self.assertEqual(code, 1)

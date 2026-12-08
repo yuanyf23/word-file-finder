@@ -5,7 +5,6 @@
 
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4)](#运行环境)
 [![Python](https://img.shields.io/badge/python-3.12-3776AB)](#技术栈)
-[![CI](https://github.com/yuanyf23/word-file-finder/actions/workflows/ci.yml/badge.svg)](https://github.com/yuanyf23/word-file-finder/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 ---
@@ -93,8 +92,8 @@
 
 | 版本 | 发行文件 | 说明 |
 | --- | --- | --- |
-| v1.1.0 | `Word文件查找器.exe` | 当前版本，界面与提示文案收敛，错误分类细化 |
-| v1.0.0 | `批量打印软件.exe` | 首版，功能已完整（扫描 + 勾选 + 批量打印） |
+| v1.1.0 | `word-file-finder-v1.1.0.exe` | 当前版本，界面与提示文案收敛，错误分类细化 |
+| v1.0.0 | `word-file-finder-v1.0.0.exe` | 首版（构建名 `批量打印软件.exe`），功能已完整 |
 
 变更明细见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -125,14 +124,17 @@ word-file-finder/
 从 Releases 下载 exe 后，建议核对一遍再运行（防中间人替换、防下载不完整）：
 
 ```bash
-python tools/verify_release.py Word文件查找器.exe
-# ✅ Word文件查找器.exe
+python tools/verify_release.py word-file-finder-v1.1.0.exe
+# ✅ word-file-finder-v1.1.0.exe
 #     OK  v1.1.0  17.8 MB
 
 python tools/verify_release.py --list        # 查看清单里登记了哪些版本
 ```
 
 工具会比对**文件大小 + SHA256**，任一不符即返回非零退出码并指出差在哪。清单见 [`manifest.json`](manifest.json)。
+
+> 发行包统一用 ASCII 文件名（`word-file-finder-v1.1.0.exe`），清单里同时记录了构建时的原始文件名
+> （`Word文件查找器.exe`），两个名字都能校验通过。
 
 ## 发版
 

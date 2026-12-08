@@ -1,18 +1,20 @@
 {
   "project": "word-file-finder",
-  "updated": "2026-10-22",
+  "updated": "2026-12-08",
   "releases": [
     {
       "version": "1.1.0",
-      "file": "Word文件查找器.exe",
+      "file": "word-file-finder-v1.1.0.exe",
+      "source_name": "Word文件查找器.exe",
       "size": 18648176,
       "sha256": "61c05c5f4bec30f866bff068631c7cc046e0b2f85a2d0d222d420ff39f5d9fd7",
       "built": "2026-10-22",
-      "notes": "界面与提示文案收敛，错误分类细化，新增停止与导出"
+      "notes": "界面重排、大号勾选框、错误分类、可中断"
     },
     {
       "version": "1.0.0",
-      "file": "批量打印软件.exe",
+      "file": "word-file-finder-v1.0.0.exe",
+      "source_name": "批量打印软件.exe",
       "size": 18645066,
       "sha256": "df7f45df4a2f478c31258ec6f965effda7f495fdd6d32af65aed5aead81ed1b0",
       "built": "2026-10-22",
